@@ -1,38 +1,268 @@
-.App {
-  text-align: center;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+body {
+  font-family: Arial, sans-serif;
+  background: #102d1c;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.pagina {
+  min-height: 100vh;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #102d1c, #176b38);
 }
 
-@keyframes App-logo-spin {
+.cabecalho {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.cabecalho h1 {
+  font-size: 34px;
+  color: #ffe45c;
+  text-shadow: 2px 3px 5px black;
+}
+
+.cabecalho p {
+  margin-top: 10px;
+  font-size: 17px;
+}
+
+.painel {
+  width: 100%;
+  max-width: 700px;
+  padding: 25px;
+  background: #f5f5f5;
+  color: #222;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px #0008;
+}
+
+.placar {
+  display: flex;
+  justify-content: space-around;
+  background: #173d28;
+  color: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.placar div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.placar span {
+  font-size: 13px;
+  color: #b9e9c5;
+}
+
+.placar strong {
+  font-size: 28px;
+  color: #ffe45c;
+}
+
+.campo {
+  position: relative;
+  height: 330px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    0deg,
+    #29934a,
+    #29934a 35px,
+    #248440 35px,
+    #248440 70px
+  );
+}
+
+.gol {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  height: 145px;
+  border: 10px solid white;
+  border-bottom: none;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffffff55,
+    #ffffff55 3px,
+    transparent 3px,
+    transparent 10px
+  );
+}
+
+.rede {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.goleiro {
+  font-size: 55px;
+  z-index: 2;
+}
+
+.bola {
+  position: absolute;
+  font-size: 32px;
+  top: 65px;
+  right: 35px;
+  animation: chute 0.5s ease;
+}
+
+@keyframes chute {
   from {
-    transform: rotate(0deg);
+    transform: translate(80px, 100px) scale(1.5);
   }
+
   to {
-    transform: rotate(360deg);
+    transform: translate(0, 0) scale(1);
   }
 }
+
+.jogador {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.jogador img {
+  height: 170px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+}
+
+.jogador p {
+  background: #111;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.mensagem {
+  margin: 20px 0;
+  padding: 15px;
+  background: #173d28;
+  color: #ffe45c;
+  text-align: center;
+  font-size: 19px;
+  font-weight: bold;
+  border-radius: 10px;
+}
+
+.painel h3 {
+  text-align: center;
+  margin: 20px 0;
+  color: #173d28;
+}
+
+.botoes-chute {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+button {
+  padding: 13px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #168b38;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #0b6325;
+  transform: scale(1.04);
+}
+
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.proximo {
+  display: block;
+  margin: 20px auto 0;
+  background: #e49b13;
+  color: #222;
+}
+
+.resultado-final {
+  text-align: center;
+  padding: 55px 10px;
+}
+
+.resultado-final h2 {
+  color: #168b38;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.resultado-final p {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.resultado-final h3 {
+  color: #d38a00;
+  margin-bottom: 25px;
+}
+
+.resultado-final button {
+  font-size: 17px;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #d8eadc;
+  text-align: center;
+}
+
+@media (max-width: 550px) {
+  .cabecalho h1 {
+    font-size: 25px;
+  }
+
+  .painel {
+    padding: 13px;
+  }
+
+  .botoes-chute {
+    flex-direction: column;
+  }
+
+  .campo {
+    height: 300px;
+  }
+
+  .gol {
+    width: 230px;
+  }
+}
+
